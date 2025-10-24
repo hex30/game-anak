@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Vitamin Ceria</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- MENU UTAMA -->
+      <div id="menu-screen" class="screen active">
+        <div class="menu-bg"></div>
+        <div class="menu-content">
+          <h1>🍏 Game Vitamin Ceria 🍊</h1>
+          <button id="playBtn" class="btn primary">Mainkan</button>
+          <button id="settingsBtn" class="btn">Pengaturan</button>
+          <button id="exitBtn" class="btn danger">Keluar</button>
+
+          <h2>🏆 Leaderboard</h2>
+          <ol id="leaderboardList"></ol>
+          <div class="leader-actions">
+            <button id="resetLeaderboard" class="btn ghost">
+              🔄 Reset Semua
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENGATURAN -->
+      <div id="settings-screen" class="screen">
+        <div class="card">
+          <h2>🔊 Pengaturan</h2>
+          <div class="setting-item">
+            <label
+              ><input type="checkbox" id="soundToggle" checked /> Aktifkan
+              Suara</label
+            >
+          </div>
+          <button id="backToMenu" class="btn ghost">Kembali ke Menu</button>
+        </div>
+      </div>
+
+      <!-- STAGE GAME -->
+      <div id="game-screen" class="screen">
+        <div class="card question-card">
+          <div class="topbar">
+            <div class="score">Skor: <span id="score">0</span></div>
+            <div class="timer">⏰ <span id="timeLeft">00:00</span></div>
+          </div>
+          <div class="question-box">
+            <div class="question-bg">
+              <h3 id="questionText">Pertanyaan tampil di sini...</h3>
+            </div>
+          </div>
+          <div class="choices" id="choices"></div>
+        </div>
+      </div>
+
+      <!-- MINIGAME -->
+      <div id="minigame-screen" class="screen">
+        <div class="card">
+          <h2 id="miniTitle">Mini Game 🍓</h2>
+          <div id="miniArea"></div>
+          <div class="timer">⏰ <span id="miniTimer">20</span></div>
+        </div>
+      </div>
+
+      <!-- HASIL AKHIR -->
+      <div id="end-screen" class="screen">
+        <div class="card">
+          <h2>🎉 Selesai!</h2>
+          <p>Skor akhir kamu: <span id="finalScore">0</span></p>
+          <input id="playerName" placeholder="Masukkan nama kamu" />
+          <button id="saveScoreBtn" class="btn primary">
+            Simpan ke Leaderboard
+          </button>
+          <button id="restartBtn" class="btn">Main Lagi</button>
+          <button id="menuBtn" class="btn ghost">Kembali ke Menu</button>
+        </div>
+      </div>
+    </div>
+    <!-- SUARA GAME -->
+    <audio id="bgMusic" src="assets/music/bgmusic.mp3" loop></audio>
+    <audio id="correctSound" src="assets/music/correct.mp3"></audio>
+    <audio id="wrongSound" src="assets/music/wrong.mp3"></audio>
+    <audio id="clickSound" src="assets/music/click.mp3"></audio>
+
+    <script src="main.js"></script>
+  </body>
+</html>
